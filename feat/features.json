@@ -1,0 +1,37 @@
+{
+ "FEATURES": [
+  "poa_global",
+  "poa_direct",
+  "poa_diffuse",
+  "ghi",
+  "beam_frac",
+  "kt",
+  "kt_poa",
+  "cs_ghi",
+  "poa_cs",
+  "elev",
+  "cos_zen",
+  "cos_aoi",
+  "airmass",
+  "temp_air",
+  "temp_cell",
+  "temp_delta",
+  "wind",
+  "declination",
+  "season",
+  "ha_sin",
+  "ha_cos",
+  "poa_sq",
+  "poa_temp",
+  "kt_elev",
+  "clearness_ratio"
+ ],
+ "SITE_DESC": [
+  "lat",
+  "abs_lat",
+  "lon",
+  "alt",
+  "tilt",
+  "mount_code"
+ ]
+}

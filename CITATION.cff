@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Cold-start photovoltaic power prediction from days of history"
+authors:
+  - family-names: Siddiqui
+    given-names: Muhammad Usama
+    affiliation: "Department of Mechanical Engineering, DHA Suffa University"
+  - family-names: Qureshi
+    given-names: Huzaifa Saleh
+    affiliation: "DHA Suffa University"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Physics-Structured In-Context Learning Ensemble for Cold-Start Photovoltaic Power Prediction from Days of History"
+  authors:
+    - family-names: Siddiqui
+      given-names: Muhammad Usama
+    - family-names: Qureshi
+      given-names: Huzaifa Saleh
+  status: submitted

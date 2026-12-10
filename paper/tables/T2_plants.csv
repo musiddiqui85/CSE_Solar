@@ -1,0 +1,38 @@
+plant,dataset,country,lat,lon,capacity (kW),tilt / azimuth (deg),irradiance on site,period,hours,split,scored months,block,plants,development,scored_months
+DKA1A,DKASC (2013),Australia,-23.76,133.88,1.7,20 / 0,on-site GHI+DHI,2013-04 to 2016-10,11081,confirmation,33.0,,,,
+DKA1C,DKASC (2013),Australia,-23.76,133.88,1.7,20 / 0,on-site GHI+DHI,2013-04 to 2016-10,10333,confirmation,33.0,,,,
+DKA3A,DKASC (2013),Australia,-23.76,133.88,4.9,20 / 0,on-site GHI+DHI,2013-04 to 2016-10,10983,confirmation,33.0,,,,
+DKA4A,DKASC (2013),Australia,-23.76,133.88,5.3,20 / 0,on-site GHI+DHI,2013-04 to 2016-10,11140,development,33.0,,,,
+DKA7,DKASC (2019),Australia,-23.76,133.88,5.3,20 / 0,on-site GHI+DHI,2019-02 to 2023-02,12971,development,45.0,,,,
+PVDAQ1433,PVDAQ,USA,39.74,-105.17,360,10 / 180,on-site POA,2010-12 to 2018-01,24736,development,82.0,,,,
+PVDAQ2107,PVDAQ,USA,39.00,-122.13,720,25 / 180,on-site POA,2024-02 to 2025-12,7374,confirmation,19.0,,,,
+PVOD00,PVOD,China,38.05,114.95,"4,938",33 / 180,on-site pyranometer GHI+DHI,2018-08 to 2019-06,2991,confirmation,7.0,,,,
+PVOD01,PVOD,China,38.18,117.46,"19,913",33 / 180,on-site pyranometer GHI+DHI,2018-06 to 2019-06,3685,confirmation,9.0,,,,
+PVOD02,PVOD,China,38.06,114.20,"14,985",29 / 180,on-site pyranometer GHI+DHI,2018-07 to 2019-06,3069,confirmation,8.0,,,,
+PVOD03,PVOD,China,38.11,114.11,"17,096",33 / 180,on-site pyranometer GHI+DHI,2019-01 to 2019-06,1640,development,2.0,,,,
+PVOD04,PVOD,China,39.52,114.87,"24,982",37 / 180,on-site pyranometer GHI+DHI,2018-06 to 2019-06,2589,confirmation,9.0,,,,
+PVOD05,PVOD,China,38.24,114.12,"32,861",33 / 180,on-site pyranometer GHI+DHI,2019-03 to 2019-06,1180,confirmation,0.0,,,,
+PVOD06,PVOD,China,36.90,114.55,"10,565",34 / 180,on-site pyranometer GHI+DHI,2018-07 to 2019-06,3203,confirmation,8.0,,,,
+PVOD07,PVOD,China,36.64,113.64,"16,473",31 / 180,on-site pyranometer GHI+DHI,2018-06 to 2019-06,3638,development,9.0,,,,
+PVOD08,PVOD,China,36.71,113.90,"16,816",33 / 180,on-site pyranometer GHI+DHI,2018-06 to 2019-06,3508,confirmation,9.0,,,,
+PVOD09,PVOD,China,38.73,115.06,"11,231",31 / 180,on-site pyranometer GHI+DHI,2018-09 to 2019-05,1632,development,5.0,,,,
+SOLETE,SOLETE,Denmark,55.69,12.10,6.8,55 / 190,on-site GHI + POA,2018-06 to 2019-08,4737,confirmation,12.0,,,,
+SG1,StateGrid,China,40.50,96.21,"46,169",35 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,4802,confirmation,17.0,,,,
+SG2,StateGrid,China,38.50,78.29,"103,215",35 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,7507,confirmation,18.0,,,,
+SG4,StateGrid,China,32.75,111.92,"105,068",32.8 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,8100,confirmation,20.0,,,,
+SG5,StateGrid,China,32.25,114.52,"90,235",32.2 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,7776,confirmation,20.0,,,,
+SG6,StateGrid,China,24.75,98.80,"29,133",24.8 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,6625,confirmation,20.0,,,,
+SG7,StateGrid,China,27.00,98.44,"26,758",27 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-12,7471,development,20.0,,,,
+SG8,StateGrid,China,27.00,116.82,"25,473",27 / 180,on-site GHI+DNI+DHI,2019-01 to 2020-11,6691,development,16.0,,,,
+YL1,Yulin,China,36.50,109.77,"27,462",35 / 180,on-site GHI+diffuse,2021-01 to 2021-12,3709,confirmation,8.0,,,,
+YL2,Yulin,China,38.29,109.73,"41,208",35 / 180,on-site GHI+diffuse,2021-01 to 2021-12,3128,development,7.0,,,,
+YL3,Yulin,China,37.75,111.59,"19,430",35 / 180,on-site GHI+diffuse,2021-01 to 2021-12,3166,development,7.0,,,,
+YL4,Yulin,China,39.25,109.92,"17,801",35 / 180,on-site GHI+diffuse,2021-01 to 2021-12,3360,confirmation,8.0,,,,
+YL5,Yulin,China,36.75,109.27,"171,868",35 / 180,on-site GHI+diffuse,2021-01 to 2021-12,3046,confirmation,7.0,,,,
+,DKASC (2013),,,,,,,,43537,,,By dataset,4.0,1.0,132.0
+,DKASC (2019),,,,,,,,12971,,,By dataset,1.0,1.0,45.0
+,PVDAQ,,,,,,,,32110,,,By dataset,2.0,1.0,101.0
+,PVOD,,,,,,,,27135,,,By dataset,10.0,3.0,66.0
+,SOLETE,,,,,,,,4737,,,By dataset,1.0,0.0,12.0
+,StateGrid,,,,,,,,48972,,,By dataset,7.0,2.0,131.0
+,Yulin,,,,,,,,16409,,,By dataset,5.0,2.0,37.0
