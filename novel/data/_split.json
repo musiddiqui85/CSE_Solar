@@ -1,0 +1,37 @@
+{
+ "DEV": [
+  "DKA4A",
+  "DKA7",
+  "PVDAQ1433",
+  "PVOD03",
+  "PVOD07",
+  "PVOD09",
+  "SG7",
+  "SG8",
+  "YL2",
+  "YL3"
+ ],
+ "CONF": [
+  "DKA1A",
+  "DKA1C",
+  "DKA3A",
+  "PVDAQ2107",
+  "PVOD00",
+  "PVOD01",
+  "PVOD02",
+  "PVOD04",
+  "PVOD05",
+  "PVOD06",
+  "PVOD08",
+  "SG1",
+  "SG2",
+  "SG4",
+  "SG5",
+  "SG6",
+  "SOLETE",
+  "YL1",
+  "YL4",
+  "YL5"
+ ],
+ "rule": "seeded (2026) stratified draw: PVOD 3, StateGrid 2, Yulin 2, DKASC 2, PVDAQ 1, SOLETE 0"
+}

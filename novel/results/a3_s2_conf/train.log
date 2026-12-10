@@ -1,0 +1,500 @@
+2026-11-24 11:24 device cuda  stage all  folds ['DKA1A', 'DKA1C', 'DKA3A', 'PVDAQ2107', 'PVOD00', 'PVOD01', 'PVOD02', 'PVOD04', 'PVOD06', 'PVOD08', 'SG1', 'SG2', 'SG4', 'SG5', 'SG6', 'SOLETE', 'YL1', 'YL4', 'YL5']  cfg {'stage': 'all', 'folds': 'CONF', 'out': '/content/drive/MyDrive/pv_paper/a3_s2_conf', 'steps_pre': 3000, 'steps_ft': 1000, 'batch': 32, 'cmax': 2048, 'q': 256, 'd': 128, 'lr': 0.0003, 'seed': 2, 'device': 'auto', 'tiny': False, 'max_syn': 0, 'protocol': 'loso', 'bpre': 'b_pre_syn_conf.npz'}
+pretraining on 264 synthetic plants
+  0.91 M parameters
+  step 50/3000  rmse 12.52  6s
+  step 100/3000  rmse 11.67  11s
+  step 150/3000  rmse 10.96  16s
+  step 200/3000  rmse 10.43  21s
+  step 250/3000  rmse 10.56  26s
+  step 300/3000  rmse 10.11  31s
+  step 350/3000  rmse 10.22  37s
+  step 400/3000  rmse 10.15  42s
+  step 450/3000  rmse 10.21  47s
+  step 500/3000  rmse 10.19  52s
+  step 550/3000  rmse 10.26  57s
+  step 600/3000  rmse 9.99  62s
+  step 650/3000  rmse 9.67  68s
+  step 700/3000  rmse 10.04  73s
+  step 750/3000  rmse 9.82  78s
+  step 800/3000  rmse 9.65  83s
+  step 850/3000  rmse 9.52  88s
+  step 900/3000  rmse 9.63  94s
+  step 950/3000  rmse 9.63  99s
+  step 1000/3000  rmse 9.52  104s
+  step 1050/3000  rmse 9.22  109s
+  step 1100/3000  rmse 9.56  115s
+  step 1150/3000  rmse 9.53  120s
+  step 1200/3000  rmse 9.51  125s
+  step 1250/3000  rmse 9.25  130s
+  step 1300/3000  rmse 9.38  135s
+  step 1350/3000  rmse 9.65  141s
+  step 1400/3000  rmse 9.00  146s
+  step 1450/3000  rmse 8.98  151s
+  step 1500/3000  rmse 9.36  156s
+  step 1550/3000  rmse 9.27  161s
+  step 1600/3000  rmse 9.43  166s
+  step 1650/3000  rmse 9.07  171s
+  step 1700/3000  rmse 9.13  176s
+  step 1750/3000  rmse 9.18  181s
+  step 1800/3000  rmse 8.99  187s
+  step 1850/3000  rmse 9.41  191s
+  step 1900/3000  rmse 9.03  197s
+  step 1950/3000  rmse 8.94  202s
+  step 2000/3000  rmse 9.69  207s
+  step 2050/3000  rmse 9.04  213s
+  step 2100/3000  rmse 9.02  218s
+  step 2150/3000  rmse 9.07  222s
+  step 2200/3000  rmse 9.22  228s
+  step 2250/3000  rmse 8.73  233s
+  step 2300/3000  rmse 9.14  238s
+  step 2350/3000  rmse 9.27  243s
+  step 2400/3000  rmse 9.36  248s
+  step 2450/3000  rmse 8.79  253s
+  step 2500/3000  rmse 8.95  259s
+  step 2550/3000  rmse 9.23  264s
+  step 2600/3000  rmse 8.99  269s
+  step 2650/3000  rmse 9.11  274s
+  step 2700/3000  rmse 8.92  279s
+  step 2750/3000  rmse 9.23  285s
+  step 2800/3000  rmse 9.19  290s
+  step 2850/3000  rmse 8.96  295s
+  step 2900/3000  rmse 8.87  300s
+  step 2950/3000  rmse 9.04  305s
+  step 3000/3000  rmse 9.03  310s
+fold DKA1A: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.44  5s
+  step 100/1000  rmse 8.99  10s
+  step 150/1000  rmse 8.94  16s
+  step 200/1000  rmse 8.73  21s
+  step 250/1000  rmse 8.68  26s
+  step 300/1000  rmse 8.72  32s
+  step 350/1000  rmse 9.02  37s
+  step 400/1000  rmse 8.94  43s
+  step 450/1000  rmse 8.58  48s
+  step 500/1000  rmse 8.77  53s
+  step 550/1000  rmse 8.50  58s
+  step 600/1000  rmse 8.69  64s
+  step 650/1000  rmse 8.68  69s
+  step 700/1000  rmse 8.82  74s
+  step 750/1000  rmse 8.34  79s
+  step 800/1000  rmse 8.78  85s
+  step 850/1000  rmse 8.87  90s
+  step 900/1000  rmse 8.82  95s
+  step 950/1000  rmse 8.59  101s
+  step 1000/1000  rmse 8.48  106s
+fold DKA1A: L=0: 5.67  L=1: 4.14  L=14: 3.86  L=3: 4.04  L=30: 3.93  L=7: 3.87  L=90: 4.02  L=all: 4.12
+fold DKA1C: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.19  6s
+  step 100/1000  rmse 8.75  11s
+  step 150/1000  rmse 8.74  16s
+  step 200/1000  rmse 8.91  21s
+  step 250/1000  rmse 8.65  26s
+  step 300/1000  rmse 9.00  32s
+  step 350/1000  rmse 8.70  37s
+  step 400/1000  rmse 8.63  42s
+  step 450/1000  rmse 8.53  48s
+  step 500/1000  rmse 8.34  53s
+  step 550/1000  rmse 8.64  58s
+  step 600/1000  rmse 8.71  64s
+  step 650/1000  rmse 8.54  69s
+  step 700/1000  rmse 8.56  75s
+  step 750/1000  rmse 8.23  80s
+  step 800/1000  rmse 8.57  85s
+  step 850/1000  rmse 8.63  91s
+  step 900/1000  rmse 8.63  96s
+  step 950/1000  rmse 8.50  101s
+  step 1000/1000  rmse 8.49  106s
+fold DKA1C: L=0: 12.16  L=1: 11.21  L=14: 9.79  L=3: 10.09  L=30: 9.77  L=7: 9.83  L=90: 9.93  L=all: 10.13
+fold DKA3A: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.25  6s
+  step 100/1000  rmse 9.00  11s
+  step 150/1000  rmse 9.08  16s
+  step 200/1000  rmse 8.89  22s
+  step 250/1000  rmse 8.40  27s
+  step 300/1000  rmse 9.06  32s
+  step 350/1000  rmse 8.90  37s
+  step 400/1000  rmse 8.77  42s
+  step 450/1000  rmse 8.68  48s
+  step 500/1000  rmse 8.60  53s
+  step 550/1000  rmse 8.67  58s
+  step 600/1000  rmse 8.78  64s
+  step 650/1000  rmse 8.74  69s
+  step 700/1000  rmse 8.54  74s
+  step 750/1000  rmse 8.69  79s
+  step 800/1000  rmse 8.58  84s
+  step 850/1000  rmse 9.01  89s
+  step 900/1000  rmse 8.44  95s
+  step 950/1000  rmse 8.62  100s
+  step 1000/1000  rmse 8.61  105s
+fold DKA3A: L=0: 5.65  L=1: 4.22  L=14: 4.01  L=3: 4.14  L=30: 4.14  L=7: 4.03  L=90: 4.07  L=all: 4.11
+fold PVDAQ2107: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.18  5s
+  step 100/1000  rmse 9.12  11s
+  step 150/1000  rmse 8.82  16s
+  step 200/1000  rmse 9.11  21s
+  step 250/1000  rmse 8.77  26s
+  step 300/1000  rmse 8.87  31s
+  step 350/1000  rmse 8.74  37s
+  step 400/1000  rmse 8.68  42s
+  step 450/1000  rmse 8.61  47s
+  step 500/1000  rmse 8.74  53s
+  step 550/1000  rmse 8.65  58s
+  step 600/1000  rmse 8.75  63s
+  step 650/1000  rmse 8.69  68s
+  step 700/1000  rmse 8.61  73s
+  step 750/1000  rmse 8.55  79s
+  step 800/1000  rmse 8.46  84s
+  step 850/1000  rmse 8.72  89s
+  step 900/1000  rmse 8.39  95s
+  step 950/1000  rmse 8.28  100s
+  step 1000/1000  rmse 8.63  105s
+fold PVDAQ2107: L=0: 10.36  L=1: 5.66  L=14: 5.24  L=3: 5.05  L=30: 5.08  L=7: 5.23  L=90: 5.13  L=all: 5.08
+fold PVOD00: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.10  5s
+  step 100/1000  rmse 9.14  10s
+  step 150/1000  rmse 8.58  16s
+  step 200/1000  rmse 8.95  21s
+  step 250/1000  rmse 8.92  26s
+  step 300/1000  rmse 8.93  32s
+  step 350/1000  rmse 8.62  37s
+  step 400/1000  rmse 8.64  42s
+  step 450/1000  rmse 8.62  47s
+  step 500/1000  rmse 8.77  52s
+  step 550/1000  rmse 8.63  58s
+  step 600/1000  rmse 8.82  63s
+  step 650/1000  rmse 8.70  68s
+  step 700/1000  rmse 8.67  73s
+  step 750/1000  rmse 8.66  78s
+  step 800/1000  rmse 8.49  84s
+  step 850/1000  rmse 8.57  89s
+  step 900/1000  rmse 8.61  94s
+  step 950/1000  rmse 8.50  100s
+  step 1000/1000  rmse 8.48  105s
+fold PVOD00: L=0: 7.84  L=1: 7.45  L=14: 6.49  L=3: 7.28  L=30: 6.61  L=7: 6.50  L=90: 6.20  L=all: 6.02
+fold PVOD01: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.26  6s
+  step 100/1000  rmse 8.90  11s
+  step 150/1000  rmse 8.78  16s
+  step 200/1000  rmse 8.83  22s
+  step 250/1000  rmse 8.82  27s
+  step 300/1000  rmse 8.87  32s
+  step 350/1000  rmse 8.81  37s
+  step 400/1000  rmse 8.79  42s
+  step 450/1000  rmse 8.64  47s
+  step 500/1000  rmse 8.67  53s
+  step 550/1000  rmse 8.59  58s
+  step 600/1000  rmse 8.60  64s
+  step 650/1000  rmse 8.65  69s
+  step 700/1000  rmse 8.46  74s
+  step 750/1000  rmse 8.88  79s
+  step 800/1000  rmse 8.51  84s
+  step 850/1000  rmse 8.63  90s
+  step 900/1000  rmse 8.76  95s
+  step 950/1000  rmse 8.43  100s
+  step 1000/1000  rmse 8.45  105s
+fold PVOD01: L=0: 6.96  L=1: 5.33  L=14: 4.76  L=3: 4.56  L=30: 4.79  L=7: 4.74  L=90: 4.99  L=all: 4.66
+fold PVOD02: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.15  5s
+  step 100/1000  rmse 8.83  11s
+  step 150/1000  rmse 8.82  16s
+  step 200/1000  rmse 8.58  21s
+  step 250/1000  rmse 8.63  26s
+  step 300/1000  rmse 8.90  31s
+  step 350/1000  rmse 8.86  37s
+  step 400/1000  rmse 8.76  42s
+  step 450/1000  rmse 8.58  47s
+  step 500/1000  rmse 8.53  53s
+  step 550/1000  rmse 8.58  58s
+  step 600/1000  rmse 8.78  63s
+  step 650/1000  rmse 8.77  68s
+  step 700/1000  rmse 8.64  74s
+  step 750/1000  rmse 8.81  79s
+  step 800/1000  rmse 8.55  84s
+  step 850/1000  rmse 8.68  89s
+  step 900/1000  rmse 8.65  95s
+  step 950/1000  rmse 8.49  100s
+  step 1000/1000  rmse 8.36  105s
+fold PVOD02: L=0: 8.16  L=1: 5.46  L=14: 5.92  L=3: 5.23  L=30: 6.18  L=7: 5.57  L=90: 6.04  L=all: 5.87
+fold PVOD04: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.25  6s
+  step 100/1000  rmse 8.79  11s
+  step 150/1000  rmse 8.83  16s
+  step 200/1000  rmse 8.71  22s
+  step 250/1000  rmse 8.97  27s
+  step 300/1000  rmse 8.88  32s
+  step 350/1000  rmse 8.72  37s
+  step 400/1000  rmse 8.52  42s
+  step 450/1000  rmse 8.73  48s
+  step 500/1000  rmse 8.37  53s
+  step 550/1000  rmse 8.45  58s
+  step 600/1000  rmse 8.38  64s
+  step 650/1000  rmse 8.64  69s
+  step 700/1000  rmse 8.60  74s
+  step 750/1000  rmse 8.83  80s
+  step 800/1000  rmse 8.51  85s
+  step 850/1000  rmse 8.58  91s
+  step 900/1000  rmse 8.41  96s
+  step 950/1000  rmse 8.57  101s
+  step 1000/1000  rmse 8.70  106s
+fold PVOD04: L=0: 9.23  L=1: 6.99  L=14: 5.25  L=3: 6.24  L=30: 5.34  L=7: 6.41  L=90: 5.38  L=all: 5.69
+fold PVOD06: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.19  5s
+  step 100/1000  rmse 8.59  11s
+  step 150/1000  rmse 8.77  16s
+  step 200/1000  rmse 8.89  21s
+  step 250/1000  rmse 8.78  26s
+  step 300/1000  rmse 8.86  32s
+  step 350/1000  rmse 8.66  37s
+  step 400/1000  rmse 8.73  42s
+  step 450/1000  rmse 8.47  47s
+  step 500/1000  rmse 8.67  53s
+  step 550/1000  rmse 8.59  58s
+  step 600/1000  rmse 8.61  64s
+  step 650/1000  rmse 8.58  69s
+  step 700/1000  rmse 8.72  74s
+  step 750/1000  rmse 8.37  80s
+  step 800/1000  rmse 8.60  85s
+  step 850/1000  rmse 8.65  90s
+  step 900/1000  rmse 8.53  96s
+  step 950/1000  rmse 8.57  101s
+  step 1000/1000  rmse 8.47  106s
+fold PVOD06: L=0: 13.98  L=1: 9.69  L=14: 7.31  L=3: 8.50  L=30: 7.16  L=7: 7.87  L=90: 8.10  L=all: 8.27
+fold PVOD08: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.11  5s
+  step 100/1000  rmse 8.93  11s
+  step 150/1000  rmse 9.00  16s
+  step 200/1000  rmse 8.57  21s
+  step 250/1000  rmse 8.78  26s
+  step 300/1000  rmse 8.60  32s
+  step 350/1000  rmse 8.67  37s
+  step 400/1000  rmse 9.05  42s
+  step 450/1000  rmse 8.87  47s
+  step 500/1000  rmse 8.81  53s
+  step 550/1000  rmse 8.64  58s
+  step 600/1000  rmse 8.75  63s
+  step 650/1000  rmse 8.73  69s
+  step 700/1000  rmse 8.89  74s
+  step 750/1000  rmse 8.69  79s
+  step 800/1000  rmse 8.46  85s
+  step 850/1000  rmse 8.80  90s
+  step 900/1000  rmse 8.59  95s
+  step 950/1000  rmse 8.65  100s
+  step 1000/1000  rmse 8.74  105s
+fold PVOD08: L=0: 6.31  L=1: 4.20  L=14: 4.20  L=3: 3.97  L=30: 3.90  L=7: 4.46  L=90: 4.27  L=all: 5.37
+fold SG1: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.17  6s
+  step 100/1000  rmse 9.12  11s
+  step 150/1000  rmse 8.94  16s
+  step 200/1000  rmse 8.65  22s
+  step 250/1000  rmse 8.77  27s
+  step 300/1000  rmse 8.66  32s
+  step 350/1000  rmse 8.65  37s
+  step 400/1000  rmse 9.04  43s
+  step 450/1000  rmse 8.55  48s
+  step 500/1000  rmse 8.72  53s
+  step 550/1000  rmse 8.50  59s
+  step 600/1000  rmse 8.69  64s
+  step 650/1000  rmse 8.90  69s
+  step 700/1000  rmse 8.59  74s
+  step 750/1000  rmse 8.58  80s
+  step 800/1000  rmse 8.57  85s
+  step 850/1000  rmse 8.58  91s
+  step 900/1000  rmse 8.52  96s
+  step 950/1000  rmse 8.48  101s
+  step 1000/1000  rmse 8.59  107s
+fold SG1: L=0: 10.33  L=1: 10.07  L=14: 8.93  L=3: 9.28  L=30: 8.94  L=7: 9.01  L=90: 8.87  L=all: 9.20
+fold SG2: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 8.97  6s
+  step 100/1000  rmse 8.88  11s
+  step 150/1000  rmse 9.14  17s
+  step 200/1000  rmse 8.41  22s
+  step 250/1000  rmse 8.67  28s
+  step 300/1000  rmse 8.42  33s
+  step 350/1000  rmse 8.47  39s
+  step 400/1000  rmse 8.71  44s
+  step 450/1000  rmse 8.49  49s
+  step 500/1000  rmse 8.59  55s
+  step 550/1000  rmse 8.80  60s
+  step 600/1000  rmse 8.46  66s
+  step 650/1000  rmse 8.64  71s
+  step 700/1000  rmse 8.56  76s
+  step 750/1000  rmse 8.38  82s
+  step 800/1000  rmse 8.39  87s
+  step 850/1000  rmse 8.56  92s
+  step 900/1000  rmse 8.38  98s
+  step 950/1000  rmse 8.48  103s
+  step 1000/1000  rmse 8.40  109s
+fold SG2: L=0: 12.59  L=1: 11.17  L=14: 11.55  L=3: 11.22  L=30: 11.72  L=7: 11.49  L=90: 11.61  L=all: 11.61
+fold SG4: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.05  5s
+  step 100/1000  rmse 8.86  11s
+  step 150/1000  rmse 8.99  16s
+  step 200/1000  rmse 8.86  22s
+  step 250/1000  rmse 8.76  27s
+  step 300/1000  rmse 8.43  32s
+  step 350/1000  rmse 8.52  38s
+  step 400/1000  rmse 8.76  43s
+  step 450/1000  rmse 8.55  48s
+  step 500/1000  rmse 8.59  54s
+  step 550/1000  rmse 8.69  59s
+  step 600/1000  rmse 8.55  65s
+  step 650/1000  rmse 8.52  70s
+  step 700/1000  rmse 8.65  75s
+  step 750/1000  rmse 8.60  80s
+  step 800/1000  rmse 8.39  86s
+  step 850/1000  rmse 8.60  91s
+  step 900/1000  rmse 8.39  97s
+  step 950/1000  rmse 8.56  102s
+  step 1000/1000  rmse 8.70  107s
+fold SG4: L=0: 9.35  L=1: 10.28  L=14: 9.40  L=3: 10.06  L=30: 9.40  L=7: 9.58  L=90: 9.66  L=all: 9.84
+fold SG5: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.07  5s
+  step 100/1000  rmse 9.10  11s
+  step 150/1000  rmse 9.03  16s
+  step 200/1000  rmse 8.83  21s
+  step 250/1000  rmse 8.87  27s
+  step 300/1000  rmse 8.52  32s
+  step 350/1000  rmse 8.74  37s
+  step 400/1000  rmse 8.76  43s
+  step 450/1000  rmse 8.58  48s
+  step 500/1000  rmse 8.80  53s
+  step 550/1000  rmse 8.70  59s
+  step 600/1000  rmse 8.71  64s
+  step 650/1000  rmse 8.64  70s
+  step 700/1000  rmse 8.46  75s
+  step 750/1000  rmse 8.79  80s
+  step 800/1000  rmse 8.61  86s
+  step 850/1000  rmse 8.59  91s
+  step 900/1000  rmse 8.64  96s
+  step 950/1000  rmse 8.57  102s
+  step 1000/1000  rmse 8.56  107s
+fold SG5: L=0: 5.28  L=1: 4.49  L=14: 4.20  L=3: 4.53  L=30: 4.19  L=7: 4.24  L=90: 4.42  L=all: 4.66
+fold SG6: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 8.98  5s
+  step 100/1000  rmse 8.97  11s
+  step 150/1000  rmse 9.03  16s
+  step 200/1000  rmse 8.74  22s
+  step 250/1000  rmse 8.85  27s
+  step 300/1000  rmse 8.47  32s
+  step 350/1000  rmse 8.90  37s
+  step 400/1000  rmse 8.64  43s
+  step 450/1000  rmse 8.76  48s
+  step 500/1000  rmse 8.94  53s
+  step 550/1000  rmse 8.75  59s
+  step 600/1000  rmse 8.66  64s
+  step 650/1000  rmse 8.33  70s
+  step 700/1000  rmse 8.48  75s
+  step 750/1000  rmse 8.69  80s
+  step 800/1000  rmse 8.61  86s
+  step 850/1000  rmse 8.41  91s
+  step 900/1000  rmse 8.41  96s
+  step 950/1000  rmse 8.49  102s
+  step 1000/1000  rmse 8.54  107s
+fold SG6: L=0: 7.28  L=1: 5.05  L=14: 4.79  L=3: 4.92  L=30: 4.83  L=7: 4.74  L=90: 5.08  L=all: 5.05
+fold SOLETE: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.15  6s
+  step 100/1000  rmse 8.82  11s
+  step 150/1000  rmse 8.79  16s
+  step 200/1000  rmse 8.68  22s
+  step 250/1000  rmse 8.76  27s
+  step 300/1000  rmse 8.84  32s
+  step 350/1000  rmse 8.83  38s
+  step 400/1000  rmse 8.77  43s
+  step 450/1000  rmse 8.51  48s
+  step 500/1000  rmse 8.80  54s
+  step 550/1000  rmse 8.80  59s
+  step 600/1000  rmse 8.69  65s
+  step 650/1000  rmse 8.59  70s
+  step 700/1000  rmse 8.71  75s
+  step 750/1000  rmse 8.61  80s
+  step 800/1000  rmse 8.45  86s
+  step 850/1000  rmse 8.42  91s
+  step 900/1000  rmse 8.63  96s
+  step 950/1000  rmse 8.44  102s
+  step 1000/1000  rmse 8.61  107s
+fold SOLETE: L=0: 7.71  L=1: 6.25  L=14: 4.92  L=3: 4.95  L=30: 4.98  L=7: 4.96  L=90: 5.18  L=all: 5.46
+fold YL1: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.02  5s
+  step 100/1000  rmse 9.03  11s
+  step 150/1000  rmse 8.75  16s
+  step 200/1000  rmse 8.58  21s
+  step 250/1000  rmse 8.79  27s
+  step 300/1000  rmse 8.68  32s
+  step 350/1000  rmse 8.77  37s
+  step 400/1000  rmse 8.64  43s
+  step 450/1000  rmse 8.46  48s
+  step 500/1000  rmse 8.73  53s
+  step 550/1000  rmse 8.54  59s
+  step 600/1000  rmse 8.70  64s
+  step 650/1000  rmse 8.51  69s
+  step 700/1000  rmse 8.69  74s
+  step 750/1000  rmse 8.68  80s
+  step 800/1000  rmse 8.49  85s
+  step 850/1000  rmse 8.78  90s
+  step 900/1000  rmse 8.64  96s
+  step 950/1000  rmse 8.54  101s
+  step 1000/1000  rmse 8.43  106s
+fold YL1: L=0: 7.98  L=1: 8.18  L=14: 7.14  L=3: 7.23  L=30: 7.05  L=7: 7.16  L=90: 7.03  L=all: 7.12
+fold YL4: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.05  5s
+  step 100/1000  rmse 8.83  11s
+  step 150/1000  rmse 8.89  16s
+  step 200/1000  rmse 8.57  21s
+  step 250/1000  rmse 8.78  27s
+  step 300/1000  rmse 8.44  32s
+  step 350/1000  rmse 8.59  37s
+  step 400/1000  rmse 8.76  43s
+  step 450/1000  rmse 8.65  48s
+  step 500/1000  rmse 8.68  54s
+  step 550/1000  rmse 8.80  59s
+  step 600/1000  rmse 8.55  64s
+  step 650/1000  rmse 8.35  70s
+  step 700/1000  rmse 8.39  75s
+  step 750/1000  rmse 8.43  80s
+  step 800/1000  rmse 8.57  86s
+  step 850/1000  rmse 8.57  91s
+  step 900/1000  rmse 8.35  97s
+  step 950/1000  rmse 8.63  102s
+  step 1000/1000  rmse 8.36  107s
+fold YL4: L=0: 10.48  L=1: 11.41  L=14: 10.34  L=3: 10.94  L=30: 10.28  L=7: 10.33  L=90: 10.32  L=all: 10.17
+fold YL5: fine-tuning on 29 real + 780 synthetic plants
+  step 50/1000  rmse 9.32  6s
+  step 100/1000  rmse 9.09  11s
+  step 150/1000  rmse 8.77  16s
+  step 200/1000  rmse 8.64  22s
+  step 250/1000  rmse 8.87  27s
+  step 300/1000  rmse 8.66  32s
+  step 350/1000  rmse 8.95  38s
+  step 400/1000  rmse 8.67  43s
+  step 450/1000  rmse 8.75  48s
+  step 500/1000  rmse 8.70  53s
+  step 550/1000  rmse 8.66  59s
+  step 600/1000  rmse 8.47  64s
+  step 650/1000  rmse 8.38  69s
+  step 700/1000  rmse 8.39  75s
+  step 750/1000  rmse 8.44  80s
+  step 800/1000  rmse 8.50  85s
+  step 850/1000  rmse 8.53  91s
+  step 900/1000  rmse 8.50  96s
+  step 950/1000  rmse 8.39  102s
+  step 1000/1000  rmse 8.25  107s
+fold YL5: L=0: 11.02  L=1: 11.43  L=14: 10.68  L=3: 11.06  L=30: 10.49  L=7: 10.70  L=90: 10.22  L=all: 10.38
+preds DKA1A: L=0: 5.67  L=1: 4.14  L=14: 3.86  L=3: 4.04  L=30: 3.93  L=7: 3.87  L=90: 4.02  L=all: 4.12
+preds DKA1C: L=0: 12.16  L=1: 11.21  L=14: 9.79  L=3: 10.09  L=30: 9.77  L=7: 9.83  L=90: 9.93  L=all: 10.13
+preds DKA3A: L=0: 5.65  L=1: 4.22  L=14: 4.01  L=3: 4.14  L=30: 4.14  L=7: 4.03  L=90: 4.07  L=all: 4.11
+preds PVDAQ2107: L=0: 10.36  L=1: 5.66  L=14: 5.24  L=3: 5.05  L=30: 5.08  L=7: 5.23  L=90: 5.13  L=all: 5.08
+preds PVOD00: L=0: 7.84  L=1: 7.45  L=14: 6.49  L=3: 7.28  L=30: 6.61  L=7: 6.50  L=90: 6.20  L=all: 6.02
+preds PVOD01: L=0: 6.96  L=1: 5.33  L=14: 4.76  L=3: 4.56  L=30: 4.79  L=7: 4.74  L=90: 4.99  L=all: 4.66
+preds PVOD02: L=0: 8.16  L=1: 5.46  L=14: 5.92  L=3: 5.23  L=30: 6.18  L=7: 5.57  L=90: 6.04  L=all: 5.87
+preds PVOD04: L=0: 9.23  L=1: 6.99  L=14: 5.25  L=3: 6.24  L=30: 5.34  L=7: 6.41  L=90: 5.38  L=all: 5.69
+preds PVOD06: L=0: 13.98  L=1: 9.69  L=14: 7.31  L=3: 8.50  L=30: 7.16  L=7: 7.87  L=90: 8.10  L=all: 8.27
+preds PVOD08: L=0: 6.31  L=1: 4.20  L=14: 4.20  L=3: 3.97  L=30: 3.90  L=7: 4.46  L=90: 4.27  L=all: 5.37
+preds SG1: L=0: 10.33  L=1: 10.07  L=14: 8.93  L=3: 9.28  L=30: 8.94  L=7: 9.01  L=90: 8.87  L=all: 9.20
+preds SG2: L=0: 12.59  L=1: 11.17  L=14: 11.55  L=3: 11.22  L=30: 11.72  L=7: 11.49  L=90: 11.61  L=all: 11.61
+preds SG4: L=0: 9.35  L=1: 10.28  L=14: 9.40  L=3: 10.06  L=30: 9.40  L=7: 9.58  L=90: 9.66  L=all: 9.84
+preds SG5: L=0: 5.28  L=1: 4.49  L=14: 4.20  L=3: 4.53  L=30: 4.19  L=7: 4.24  L=90: 4.42  L=all: 4.66
+preds SG6: L=0: 7.28  L=1: 5.05  L=14: 4.79  L=3: 4.92  L=30: 4.83  L=7: 4.74  L=90: 5.08  L=all: 5.05
+preds SOLETE: L=0: 7.71  L=1: 6.25  L=14: 4.92  L=3: 4.95  L=30: 4.98  L=7: 4.96  L=90: 5.18  L=all: 5.46
+preds YL1: L=0: 7.98  L=1: 8.18  L=14: 7.14  L=3: 7.23  L=30: 7.05  L=7: 7.16  L=90: 7.03  L=all: 7.12
+preds YL4: L=0: 10.48  L=1: 11.41  L=14: 10.34  L=3: 10.94  L=30: 10.28  L=7: 10.33  L=90: 10.32  L=all: 10.17
+preds YL5: L=0: 11.02  L=1: 11.43  L=14: 10.68  L=3: 11.06  L=30: 10.49  L=7: 10.70  L=90: 10.22  L=all: 10.38

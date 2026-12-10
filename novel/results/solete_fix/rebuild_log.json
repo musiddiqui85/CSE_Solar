@@ -1,0 +1,88 @@
+{
+ "control_maxdiff": {
+  "X": 6.103515625e-05,
+  "phys": 6.103515625e-05,
+  "fut_geo": 0.0
+ },
+ "control_maxdiff_per_feature": {
+  "poa_global": 0.0,
+  "poa_direct": 6.103515625e-05,
+  "poa_diffuse": 6.103515625e-05,
+  "ghi": 0.0,
+  "beam_frac": 1.1920928955078125e-07,
+  "kt": 1.1920928955078125e-07,
+  "kt_poa": 1.1920928955078125e-07,
+  "cs_ghi": 0.0,
+  "poa_cs": 0.0,
+  "elev": 0.0,
+  "cos_zen": 0.0,
+  "cos_aoi": 0.0,
+  "airmass": 0.0,
+  "temp_air": 0.0,
+  "temp_cell": 3.814697265625e-06,
+  "temp_delta": 1.9073486328125e-06,
+  "wind": 0.0,
+  "declination": 0.0,
+  "season": 0.0,
+  "ha_sin": 0.0,
+  "ha_cos": 0.0,
+  "poa_sq": 5.960464477539063e-08,
+  "poa_temp": 3.814697265625e-06,
+  "kt_elev": 5.960464477539063e-08,
+  "clearness_ratio": 2.384185791015625e-07
+ },
+ "orientation_original_times": {
+  "tilt": 55.0,
+  "azimuth": 190.0,
+  "rmse": 73.87948029401542
+ },
+ "orientation_corrected_times": {
+  "tilt": 60.0,
+  "azimuth": 200.0,
+  "rmse": 59.17358093337943
+ },
+ "orientation_harmoniser": {
+  "tilt": 55.0,
+  "azimuth": 190.0
+ },
+ "ifs_control_maxdiff": {
+  "X": 0.0,
+  "phys": 0.0,
+  "fut_geo": 0.0
+ },
+ "ifs_bad_cells": 0,
+ "changed": {
+  "cos_zen": {
+   "r": 0.9018775545102776,
+   "mean_abs_change": 0.07700762152671814
+  },
+  "cos_aoi": {
+   "r": 0.9749176244719703,
+   "mean_abs_change": 0.05298972129821777
+  },
+  "poa_cs": {
+   "r": 0.9477127664751751,
+   "mean_abs_change": 76.04882049560547
+  },
+  "kt_poa": {
+   "r": 0.9451452677542496,
+   "mean_abs_change": 0.08273975551128387
+  },
+  "poa_direct": {
+   "r": 0.9774982667798138,
+   "mean_abs_change": 32.81208419799805
+  },
+  "temp_cell": {
+   "r": 0.9999999999999953,
+   "mean_abs_change": 3.99342098944544e-07
+  }
+ },
+ "physical_reference_nrmse_all_hours": {
+  "original": 2.068420872092247,
+  "corrected": 2.068420872092247
+ },
+ "r_kt_poa_vs_power_normalised": {
+  "original": 0.8484330558765377,
+  "corrected": 0.949676829208963
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "ctx_dim": 8,
+ "hid": 128,
+ "res_layers": 2,
+ "drop": 0.1,
+ "use_ctx": true,
+ "use_hyper": false,
+ "use_res": true,
+ "use_shading": true,
+ "hyper_scale": 1.5,
+ "mult_scale": 0.5,
+ "add_scale": 0.1,
+ "lr": 0.003,
+ "wd": 0.0001,
+ "batch": 1024,
+ "epochs": 40,
+ "patience": 6,
+ "cap": 2000,
+ "K": 256,
+ "B": 9,
+ "bag_frac": 0.7,
+ "seed": 0,
+ "phys_aux": 0.3,
+ "mix": [
+  "ctx",
+  "free",
+  "gbdt"
+ ],
+ "irr_aux": 0.5,
+ "protocol": "loso"
+}

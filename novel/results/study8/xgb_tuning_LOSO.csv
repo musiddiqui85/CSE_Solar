@@ -1,0 +1,4 @@
+setting,nRMSE_mean,worst,better_than_8,p_two_sided,status
+"8 trials, mean objective (paper)",8.978498632039965,17.429353094732964,,,
+"48 trials, mean objective",8.991895448126694,17.500773471121736,15.0,0.819868406008273,
+"48 trials, robust objective",,,,,not run
