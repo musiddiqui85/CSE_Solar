@@ -2,32 +2,33 @@
 closed-form history fits, the three components, the average and the plant-level conformal interval. Arrows are black
 and orthogonal (horizontal and vertical segments with elbows). Facts follow novel/tabpfn_curve.py, novel/icl_model.py,
 novel/posthoc_ensemble.py and novel/fuse.py (see the methods section of the paper).
-Style as novel/paper_figs2.py (two-column width 6.69 in).
+Style: classic Origin/Veusz look (novel/classic_style.py): square black boxes, Arial (two-column width 6.69 in).
 usage: python novel/fig_cse.py   -> paper/figures/fig_cse.{png,pdf}
 """
 import os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Rectangle
+from classic_style import apply, LIGHT, WHITE
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FIG = f'{ROOT}/paper/figures'; os.makedirs(FIG, exist_ok=True)
-INK, INK2, SURF, BLACK = '#0b0b0b', '#52514e', '#fcfcfb', '#000000'
-BLUE, ORANGE, GREEN, GOLD, GRAY = '#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#6f6e69'
-plt.rcParams.update({'font.size': 7.6, 'font.family': 'DejaVu Sans', 'mathtext.fontset': 'dejavusans',
-                     'figure.facecolor': SURF, 'savefig.facecolor': SURF})
+INK = BLACK = '#000000'
+GRAY, GOLD, BLUE, ORANGE, GREEN = LIGHT, WHITE, WHITE, WHITE, WHITE   # inputs grey, everything else white
+apply(7.6)
 
 XMAX, YMAX = 100.0, 88.0
-fig = plt.figure(figsize=(6.69, 6.69 * YMAX / XMAX))
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, XMAX); ax.set_ylim(0, YMAX); ax.axis('off')
+MARGIN = 1.5   # white border so no box touches the figure edge
+fig = plt.figure(figsize=(6.69, 6.69 * (YMAX + 2 * MARGIN) / (XMAX + 2 * MARGIN)))
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-MARGIN, XMAX + MARGIN); ax.set_ylim(-MARGIN, YMAX + MARGIN); ax.axis('off')
 LFS, TFS, GAP = 7.6, 8.2, 2.85
 
 
-PAD = 0.2   # FancyBboxPatch pad: the drawn border lies PAD outside the nominal box, so connectors start/end there
+PAD = 0.2   # the drawn border lies PAD outside the nominal box, so connectors start/end there
 
 
 def box(x0, x1, y0, y1, title, lines, col, gap=GAP, ls='-'):
-    ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle=f'round,pad={PAD},rounding_size=0.8',
-                                fc=col + '18', ec=col, lw=1.0, ls=ls, zorder=2))
+    ax.add_patch(Rectangle((x0 - PAD, y0 - PAD), x1 - x0 + 2 * PAD, y1 - y0 + 2 * PAD,
+                           fc=col, ec=BLACK, lw=0.9, ls=ls, zorder=2))
     ax.text(x0 + 0.9, y1 - 0.8, title, fontsize=TFS, fontweight='bold', color=INK, va='top', zorder=3)
     for i, l in enumerate(lines):
         ax.text(x0 + 0.9, y1 - 3.9 - gap * i, l, fontsize=LFS, color=INK, va='top', zorder=3)
@@ -52,7 +53,7 @@ R1 = (74.0, 86.0)
 box(0.6, 32.2, *R1, 'Other plants', ['training plants of the fold:', 'base models and', 'TabPFN other-plant rows'], GRAY)
 box(34.2, 65.8, *R1, 'Target plant: inputs', ['hourly weather, sun geometry', '$x_t$ (25 features)',
                                              'tilt, azimuth, location'], GRAY)
-box(67.8, 99.4, *R1, 'First $L$ days of power', ['$y_t$, $t \\in [T-L,\\,T)$, as share of $C$',
+box(67.8, 99.4, *R1, 'Last $L$ days before $T$', ['$y_t$, $t \\in [T-L,\\,T)$, as share of $C$',
                                                  '$L$ = 0, 1, 3, 7, 14, 30, 90 d, all'], GRAY)
 
 # ---------------------------------------------------------------- row 2: shared (y 52-69)
@@ -64,7 +65,7 @@ box(0.6, 45.0, *R2, 'Zero-shot predictions', ['$b_t$: tuned XGBoost of the fold'
 box(51.0, 99.4, *R2, 'Closed-form history fits', ['on the latest $n \\leq 2000$ history hours:',
                                                   'energy ratio $r = \\mathrm{clip}(\\Sigma y / \\Sigma b,\\ 0.5,\\ 1.5)$',
                                                   'ridge fits $y \\approx b\\,\\phi^{\\top} c$, $y \\approx p^{0} \\phi^{\\top} c\'$',
-                                                  '$\\phi$: hour angle, cell temp., $k_t$, cos AOI'], GOLD)
+                                                  '$\\phi$: hour angle, cell temp., $k_t$, cos $\\theta$'], GOLD)
 
 # row 1 -> row 2: every vertical runs on a component column (x = 16.4, 50, 83.6), except the one elbow
 X1, X2, X3 = 16.4, 50.0, 83.6
@@ -77,7 +78,7 @@ arrow((45.0 + PAD, 60.5), (51.0 - PAD, 60.5))                                  #
 R3 = (23.0, 46.0)
 C1, C2, C3 = (0.6, 32.2), (34.2, 65.8), (67.8, 99.4)
 box(*C1, *R3, '(1) TabPFN v2', ['in-context regression',
-                                'context: $\\leq$1,000 target hours',
+                                'context: $\\leq$1,000 own history hours',
                                 '+ 1,500 other-plant rows',
                                 'features: $x$, $b$, $p$, $r b$, $b\\,\\phi^{\\top} c$',
                                 'mean of 8 estimators',
@@ -85,7 +86,7 @@ box(*C1, *R3, '(1) TabPFN v2', ['in-context regression',
 box(*C2, *R3, '(2) PV-ICL', ['physics-structured',
                              'in-context network',
                              'set attention $\\rightarrow$ plant code $z$',
-                             '$\\hat y \\approx b\\,\\exp[\\phi^{\\top}\\theta(z)]$',
+                             '$\\hat y \\approx b\\,\\exp[\\phi^{\\top} W z]$',
                              'pretrained on synthetic',
                              'plants, fine-tuned on real ones'], ORANGE)
 box(*C3, *R3, '(3) Shape correction', ['$\\hat y = p^{0}\\,\\phi^{\\top} c\'$ (6 parameters)',
@@ -103,14 +104,14 @@ for xc in (X1, X2, X3):
 # ---------------------------------------------------------------- row 4: output (y 2-17), on the same column grid
 R4 = (2.0, 17.0)
 box(0.6, 32.2, *R4, 'Trained offline, per fold', ['XGBoost and PHOEBUS',
-                                                 'PV-ICL: pretraining',
+                                                 'PV-ICL: pretraining (once)',
                                                  'and fine-tuning'], GRAY, ls='--')
 box(34.2, 63.8, *R4, 'CSE prediction', [r'mean of (1)-(3), clipped',
                                         'no fitted weights,',
-                                        'no gradient step'], INK)
-box(69.8, 99.4, *R4, 'Plant-level 90 % interval', [r'$\hat y \pm q\, \hat\sigma(\hat y)$',
+                                        'no gradient step'], WHITE)
+box(69.8, 99.4, *R4, 'Plant-level 90% interval', [r'$\hat y \pm q\, \hat\sigma(\hat y)$',
                                                    "$q$ from calibration plants'",
-                                                   '90 % quantiles (Sec. 3.6)'], INK)
+                                                   '90% quantiles (Sec. 3.7)'], WHITE)
 
 # row 3 -> merge bus -> CSE (straight down the middle column); CSE -> interval
 BUS2 = 20.0

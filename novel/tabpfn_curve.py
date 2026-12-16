@@ -12,6 +12,11 @@ L = 0, 1, 3, 7, 14, 30, 90 days and all history (most recent OWN_MAX hours kept)
                features = X, b, p and an own-plant flag.  With no history this is a zero-shot TabPFN.
   tabpfn_mixc  (post-hoc P1, ARCHITECTURE_PLAN.md section 13) as tabpfn_mix plus correction features on every row
                (energy-ratio and shape-corrected base, log history size); other plants' rows get theirs from their own history.
+  lgbm_mixc_a|b|c  (review control, 2026-12-11) LightGBM fitted on exactly the tabpfn_mixc rows (same features, fleet rows, own-plant
+               flag); three fixed settings, one chosen per plant by leaving it out (novel/review_controls.py).  Isolates in-context
+               learning from the features and fleet rows.  CPU only.
+  --fleet-causal (review control) the fleet rows of tabpfn_mixc / lgbm_mixc are redrawn at every cutoff T from training-plant hours
+               before T only (pseudo-cutoffs and their targets end before T), as a fleet database would hold at commissioning.
 For each, the 5-95 % predictive interval is scored (coverage, width).  --methods picks variants; --save-preds writes hourly predictions.  One CSV per plant; reruns skip finished plants.
 Progress inside a plant is saved after every cutoff month (partial_<S>.npz), so a run cut off mid-plant resumes at that month
 with identical results (sampling is drawn before the cutoff loop; TabPFN is seeded per fit).
@@ -49,16 +54,29 @@ def feats_mixc(P, idx, own, r, c, nctx):
     return np.column_stack([P['X'][idx], P['b'][idx], P['p'][idx], np.full(len(idx), float(own)), r*P['b'][idx],
                             np.clip(P['b'][idx]*(P['phi'][idx] @ c), 0, 1.5), np.full(len(idx), np.log1p(nctx)/np.log1p(4000))])
 
-def other_mixc(bf, others, rs, per_ep):
+LGBM = {'a': dict(n_estimators=300, learning_rate=0.05, num_leaves=15, min_child_samples=20),
+        'b': dict(n_estimators=600, learning_rate=0.03, num_leaves=31, min_child_samples=20),
+        'c': dict(n_estimators=200, learning_rate=0.05, num_leaves=7, min_child_samples=40, reg_lambda=5.0)}
+_CACHE = {}
+def load_c(j, b):
+    if j not in _CACHE: _CACHE[j] = load(j, b)
+    return _CACHE[j]
+
+def other_mixc(bf, others, rs, per_ep, tmax=None):
     """post-hoc P1: other plants' hours WITH correction features, each computed from that plant's own history before a random
     cutoff (4 cutoffs per plant; history 0 days with p = 0.1, else log-uniform 1-180 days), mirroring the test plant"""
     OX, OY = [], []
+    if tmax is not None:                                    # causal fleet: only plants with >= 40 days before tmax
+        others = [j for j in others if (load_c(j, bf[f'real_{j}'])['ts'] < tmax).sum() and load_c(j, bf[f'real_{j}'])['ts'][0] < tmax - 40*DAY]
+        if not others: return np.zeros((0, len(FEATURES) + 6), np.float32), np.zeros(0)
+        per_ep = OTHER_N//(4*len(others)) + 1
     for j in others:
-        Q = load(j, bf[f'real_{j}']); ts = Q['ts']
+        Q = load_c(j, bf[f'real_{j}']) if tmax is not None else load(j, bf[f'real_{j}']); ts = Q['ts']
+        tend = ts[-1] if tmax is None else min(ts[-1], tmax)
         for _ in range(4):
-            T = int(rs.uniform(ts[0] + 2*DAY, ts[-1] - 7*DAY)); Lj = 0.0 if rs.rand() < 0.1 else float(np.exp(rs.uniform(0, np.log(180))))
+            T = int(rs.uniform(ts[0] + 2*DAY, tend - 7*DAY)); Lj = 0.0 if rs.rand() < 0.1 else float(np.exp(rs.uniform(0, np.log(180))))
             ctx = np.flatnonzero((ts < T) & (ts >= T - Lj*DAY))[-OWN_MAX:] if Lj > 0 else np.zeros(0, int)
-            tg = np.flatnonzero((ts >= T) & (ts < T + 30*DAY))
+            tg = np.flatnonzero((ts >= T) & (ts < min(T + 30*DAY, tend + 1)))
             if len(tg) == 0: continue
             k = rs.choice(tg, min(per_ep, len(tg)), replace=False)
             r, c = corrections(Q, ctx) if len(ctx) >= 4 else (1.0, np.r_[1.0, np.zeros(5)])
@@ -78,7 +96,8 @@ def run_plant(S, a, reg):
         OX.append(feats_mix(Q, k, 0)); OY.append(Q['y'][k])
     OX, OY = np.vstack(OX)[:OTHER_N], np.concatenate(OY)[:OTHER_N]
     meths = a.methods.split(',')
-    if 'mixc' in meths: CX, CY = other_mixc(bf, others, np.random.RandomState(a.seed + 1), OTHER_N//(4*len(others)) + 1)
+    lg = [m for m in meths if m.startswith('lgbm_mixc')]
+    if 'mixc' in meths or lg: CX, CY = other_mixc(bf, others, np.random.RandomState(a.seed + 1), OTHER_N//(4*len(others)) + 1)
     preds, rows = {}, []
     part = f'{a.out}/partial_{S}.npz'
     if os.path.exists(part):                                 # resume a plant that was cut off part way
@@ -95,6 +114,9 @@ def run_plant(S, a, reg):
         tgt = np.flatnonzero((t >= T) & (t < T + pd.offsets.MonthBegin(1)))
         if len(tgt) < 48: continue
         Ts = int(T.value//10**9); yt = P['y'][tgt]; preds[f'idx|{T.date()}'] = tgt.astype(np.int32)
+        if a.fleet_causal:                                   # fleet rows from training-plant hours before T only
+            CX, CY = other_mixc(bf, others, np.random.RandomState((a.seed + 1)*100003 + Ts//DAY), None, tmax=Ts)
+            preds[f'nfleet|{T.date()}'] = np.array([len(CY)], np.int32)
         def add(Lv, meth, mean, lo=None, hi=None, nctx=0):
             preds[f'{T.date()}|{Lv}|{meth}'] = np.asarray(mean, np.float32)
             r = dict(site=S, T=str(T.date()), L=str(Lv), method=meth, sse=float(np.sum((np.clip(mean, 0, 1.2) - yt)**2)), n=len(tgt), nctx=nctx)
@@ -109,8 +131,21 @@ def run_plant(S, a, reg):
                 r_, c_ = corrections(P, own) if len(own) >= 4 else (1.0, np.r_[1.0, np.zeros(5)])
                 Xc = np.vstack([CX, feats_mixc(P, mix, 1, r_, c_, len(own))]) if len(mix) else CX
                 yc = np.concatenate([CY, P['y'][mix]]) if len(mix) else CY
-                o = reg(); o.fit(Xc, yc); out = o.predict(feats_mixc(P, tgt, 1, r_, c_, len(own)), output_type='main', quantiles=[0.05, 0.95])
-                add(Lv, 'tabpfn_mixc', out['mean'], out['quantiles'][0], out['quantiles'][1], len(own))
+                if len(yc) < 50: add(Lv, 'tabpfn_mixc', P['b'][tgt], nctx=len(own))   # causal fleet empty this early: base forecast
+                else:
+                  o = reg(); o.fit(Xc, yc); out = o.predict(feats_mixc(P, tgt, 1, r_, c_, len(own)), output_type='main', quantiles=[0.05, 0.95])
+                  add(Lv, 'tabpfn_mixc', out['mean'], out['quantiles'][0], out['quantiles'][1], len(own))
+            if lg:
+                import lightgbm as lgb
+                mix = ctx[-OWN_MIX:]
+                r_, c_ = corrections(P, own) if len(own) >= 4 else (1.0, np.r_[1.0, np.zeros(5)])
+                Xc = np.vstack([CX, feats_mixc(P, mix, 1, r_, c_, len(own))]) if len(mix) else CX
+                yc = np.concatenate([CY, P['y'][mix]]) if len(mix) else CY
+                Xq = feats_mixc(P, tgt, 1, r_, c_, len(own))
+                for m_ in lg:
+                    if len(yc) < 50: add(Lv, m_, P['b'][tgt], nctx=len(own)); continue
+                    o = lgb.LGBMRegressor(n_jobs=a.lgbm_jobs, verbose=-1, random_state=a.seed, **LGBM[m_[-1]]).fit(Xc, yc)
+                    add(Lv, m_, o.predict(Xq), nctx=len(own))
             if 'own' not in meths: pass
             elif len(own) >= 10:
                 r_, c_ = corrections(P, own)
@@ -131,6 +166,7 @@ def run_plant(S, a, reg):
 PROTO = 'loso'
 def summary(folds, out, icl_dir):
     E = pd.concat([pd.read_csv(f'{out}/tabpfn_{S}.csv') for S in folds if os.path.exists(f'{out}/tabpfn_{S}.csv')]); E['L'] = E.L.astype(str)
+    if 'cov90' not in E: E['cov90'] = np.nan; E['width90'] = np.nan     # LightGBM-only runs have no intervals
     months = set(zip(E.site, E['T']))                       # every method is scored on exactly these plant-months
     keep = lambda D: D[[(s, t) in months for s, t in zip(D.site, D['T'])]]
     if icl_dir and os.path.isdir(icl_dir):
@@ -176,16 +212,19 @@ if __name__ == '__main__':
     ap.add_argument('--summary', action='store_true'); ap.add_argument('--icl', default=f'{ROOT}/novel/results/a3_run1')
     ap.add_argument('--model-path', default=None); ap.add_argument('--methods', default='own,mix')
     ap.add_argument('--save-preds', action='store_true'); ap.add_argument('--protocol', default='loso'); ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--fleet-causal', action='store_true'); ap.add_argument('--lgbm-jobs', type=int, default=4)
     a = ap.parse_args(); PROTO = a.protocol
     folds = SPLIT['DEV'] if a.folds == 'DEV' else [x for x in SPLIT['CONF'] if x != 'PVOD05'] if a.folds == 'CONF' else ([x for x in CORE if x != 'PVOD05'] if a.folds == 'ALL' else a.folds.split(','))
     os.makedirs(a.out, exist_ok=True)
     if not a.summary:
-        import torch
-        from tabpfn import TabPFNRegressor
-        dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-        mp = a.model_path or next((p for p in (f'{ROOT}/weights/tabpfn-v2-regressor.ckpt',) if os.path.exists(p)), 'auto')
-        reg = lambda: TabPFNRegressor(n_estimators=a.n_estimators, device=dev, model_path=mp, random_state=a.seed)
-        print(f'device {dev}, weights {mp}', flush=True)
+        if set(a.methods.split(',')) & {'own', 'mix', 'mixc'}:
+            import torch
+            from tabpfn import TabPFNRegressor
+            dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+            mp = a.model_path or next((p for p in (f'{ROOT}/weights/tabpfn-v2-regressor.ckpt',) if os.path.exists(p)), 'auto')
+            reg = lambda: TabPFNRegressor(n_estimators=a.n_estimators, device=dev, model_path=mp, random_state=a.seed)
+            print(f'device {dev}, weights {mp}', flush=True)
+        else: reg = None; print('LightGBM controls only (no TabPFN)', flush=True)
         for S in folds:
             f = f'{a.out}/tabpfn_{S}.csv'
             if os.path.exists(f): continue
@@ -193,4 +232,5 @@ if __name__ == '__main__':
             if os.path.exists(f'{a.out}/partial_{S}.npz'): os.remove(f'{a.out}/partial_{S}.npz')
             g = D.groupby(['L', 'method'])[['sse', 'n']].sum(); e = (100*np.sqrt(g.sse/g.n)).unstack()
             print(f'{S}: {time.time() - t0:.0f} s\n{e.round(2).to_string()}', flush=True)
-    summary(folds, a.out, a.icl)
+    try: summary(folds, a.out, a.icl)
+    except Exception as e: print('summary skipped (baseline files not in this bundle):', repr(e)[:200])   # review runs: predictions are what is needed

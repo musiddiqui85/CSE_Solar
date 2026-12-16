@@ -1,0 +1,18 @@
+# measured and derived data (see DATA.md)
+raw/
+feat/*.csv
+sites/*.csv
+novel/data/*.npz
+novel/data_*/
+# model outputs and checkpoints
+*.npz
+*.pt
+*.pkl
+*.ckpt
+*.zip
+novel/logs/
+paper/figures/
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

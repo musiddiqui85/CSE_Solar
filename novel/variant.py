@@ -19,13 +19,22 @@ PHOEBUS = ({'loso': SOL[SRC][1]} if SRC in SOL else {'loso': f'wx_{SRC}_loso', '
 A1 = f'{ROOT}/novel/results/a1{SUF}'
 A3 = f'{ROOT}/novel/results/a3{SUF}'
 
+# Review runs (2026-12-11).  PV_PHOEBUS_SEED=1|2 swaps the PHOEBUS run used as the zero-shot base p0 of the scalar and shape
+# baselines and of the CSE shape component (seed 0 = repro_loso / repro_lodo3).  Sensor inputs only.
+PSEED = os.environ.get('PV_PHOEBUS_SEED', '').strip()
+if PSEED and PSEED != '0':
+    assert not SRC, 'PV_PHOEBUS_SEED is defined for sensor inputs only'
+    PHOEBUS = {'loso': f'seed{PSEED}_loso', 'lodo': f'seed{PSEED}_lodo3'}
+    A1 = f'{A1}_ph{PSEED}'
+
 # Test-plant scale (revision): PV_TSCALE=nameplate scores the evaluated plant in fractions of its nameplate N, a scale known
 # at commissioning, instead of the full-record capacity proxy C.  Training plants keep C (their records are complete).
 # The evaluated plant's power fractions y = P/C become y*C/N, and every zero-shot prediction (a fraction of C, learned on the
 # training plants) is multiplied by the median C/N of the fold's training plants with a nameplate.  Results go to *_np.
 TSCALE = os.environ.get('PV_TSCALE', '').strip()
-A1_BASE = A1                                   # fold XGBoost bases are fitted on training plants and do not change
+A1_BASE = f'{ROOT}/novel/results/a1{SUF}'     # fold XGBoost bases are fitted on training plants and do not change
 if TSCALE: A1 = f'{A1}_np'
+A1_OUT = os.environ.get('PV_A1_OUT', '').strip() or A1   # review runs: write a1_curve.py outputs elsewhere (A1 stays the input)
 def _meta():
     import json
     return {m['site']: m for m in json.load(open(f'{ROOT}/sites/_site_meta.json'))}

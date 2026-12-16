@@ -10,7 +10,9 @@ Methods (p0 = the fold's PHOEBUS prediction, xz = the fold's tuned XGBoost train
   lgbm_local    LightGBM on the context only (zero-shot p0 when the context has < 50 hours)
   lgbm_resid    LightGBM on the context for y - p0 from (X, p0), shrunk (zero-shot when < 50 hours)
   xgb_ft        xz's booster continued for k rounds (eta 0.05) on the context                   k by leave-one-plant-out
-usage: python novel/a1_curve.py --protocol loso|lodo [--workers 7] [--sites A,B]
+usage: python novel/a1_curve.py --protocol loso|lodo [--workers 7] [--sites A,B] [--save-preds]
+       --save-preds (review runs, 2026-12-11) also writes hourly predictions of every method variant to preds_<protocol>_<S>.npz
+       (keys '<T>|<L>|<method>' and 'idx|<T>'); set PV_A1_OUT=<dir> so the saved SSE files of the original run are not touched.
 output: novel/results/a1/<protocol>_sse.csv (per plant, L, method variant: sum of squared errors, hours), curve_<protocol>.md
 """
 import os, sys, json, argparse
@@ -19,7 +21,8 @@ ROOT = os.environ.get('LOSO_ROOT', os.path.abspath(os.path.join(os.path.dirname(
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import variant as V   # before loso32: sets ZS_DATA for other inputs
 sys.path.insert(0, f'{ROOT}/code')
 import loso32 as L
-OUT = V.A1; os.makedirs(OUT, exist_ok=True)
+OUT = V.A1_OUT; os.makedirs(OUT, exist_ok=True)
+SAVE = os.environ.get('PV_A1_SAVE', '') == '1'
 LS = [0, 1, 3, 7, 14, 30, 90, 'all']
 W = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]; LAMS = [1e-3, 1e-2, 1e-1, 1.0]; KS = [0, 20, 50, 100]
 FI = {f: i for i, f in enumerate(L.FEATURES)}
@@ -66,14 +69,17 @@ def plant(args):
     ftp = dict(objective='reg:squarederror', eta=0.05, max_depth=int(prm['max_depth']), min_child_weight=prm['min_child_weight'],
                subsample=prm['subsample'], colsample_bytree=prm['colsample_bytree'], reg_lambda=prm['reg_lambda'], reg_alpha=prm['reg_alpha'],
                gamma=prm['gamma'], tree_method='hist', nthread=1, seed=0)
-    B = phi(X, p0); rows = []
+    B = phi(X, p0); rows = []; preds = {}
     start = t.min()
     cut = [T for T in pd.date_range(start.normalize() + pd.offsets.MonthBegin(1), t.max(), freq='MS') if (T - start).days >= 90]
     for T in cut:
         tgt = (t >= T) & (t < T + pd.offsets.MonthBegin(1))
         if tgt.sum() < 48: continue
         yt = y[tgt]
-        def add(Lv, meth, pred): rows.append(dict(site=s, T=str(T.date()), L=str(Lv), method=meth, sse=float(np.sum((np.clip(pred, 0, 1.2) - yt)**2)), n=int(tgt.sum())))
+        if SAVE: preds[f'idx|{T.date()}'] = np.flatnonzero(tgt).astype(np.int32)
+        def add(Lv, meth, pred):
+            rows.append(dict(site=s, T=str(T.date()), L=str(Lv), method=meth, sse=float(np.sum((np.clip(pred, 0, 1.2) - yt)**2)), n=int(tgt.sum())))
+            if SAVE: preds[f'{T.date()}|{Lv}|{meth}'] = np.clip(np.asarray(pred, float), 0, 1.2).astype(np.float32)
         for Lv in LS:
             ctx = (t < T) if Lv == 'all' else ((t < T) & (t >= T - pd.Timedelta(days=Lv)))
             nc = int(ctx.sum())
@@ -98,6 +104,7 @@ def plant(args):
                     add(Lv, f'xgb_ft_k{k}', kp*b.predict(dt))
             else:
                 for k in KS[1:]: add(Lv, f'xgb_ft_k{k}', xz[tgt])
+    if SAVE: np.savez_compressed(f'{OUT}/preds_{proto}_{s}.npz', **preds)
     pd.DataFrame(rows).to_csv(f'{OUT}/sse_{proto}_{s}.csv', index=False)
     return s, len(cut)
 
@@ -140,13 +147,14 @@ def summarise(proto):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--protocol', default='loso'); ap.add_argument('--workers', type=int, default=7)
-    ap.add_argument('--sites', default=None); ap.add_argument('--summary-only', action='store_true'); a = ap.parse_args()
+    ap.add_argument('--sites', default=None); ap.add_argument('--summary-only', action='store_true'); ap.add_argument('--save-preds', action='store_true'); a = ap.parse_args()
+    if a.save_preds: os.environ['PV_A1_SAVE'] = '1'; SAVE = True          # inherited by the worker processes
     from multiprocessing import Pool
     sites = a.sites.split(',') if a.sites else (V.np_sites() if V.TSCALE else L.CORE)
     if not a.summary_only:
         keys = sorted({fold_of(s, a.protocol) for s in sites})
         with Pool(a.workers) as pool:
-            for k in pool.imap_unordered(base_model, [(k, a.protocol) for k in keys]): print('base', k, flush=True)
+            for k in pool.imap_unordered(base_model, [(k, a.protocol) for k in keys]): print('base', k, flush=True)   # existing bases are reused
             todo = [(s, a.protocol) for s in sites if not os.path.exists(f'{OUT}/sse_{a.protocol}_{s}.csv')]
             todo.sort(key=lambda x: -len(np.load(f'{V.DATA}/{x[0]}.npz')['y']))     # longest plants first
             for s, n in pool.imap_unordered(plant, todo): print('plant', s, n, 'cutoffs', flush=True)

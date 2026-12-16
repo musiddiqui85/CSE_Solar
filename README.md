@@ -32,6 +32,7 @@ and its Supplementary Information, and the result tables those numbers are read 
 | `sites/_site_meta.json`, `feat/features.json` | Plant metadata and the feature list. |
 | `ARCHITECTURE_PLAN.md` | The dated design and protocol log: every gate, selection rule and confirmation run was written here before it was run. Scripts cite it by section. |
 | `STUDY_PLAN_improvements.md` | The pre-registered plan for the zero-shot studies. |
+| `CONTROLS_PLAN.md` | The dated plan of the attribution and sensitivity controls (SI Table D11), written before they were run, with an addendum on two fixes made during the runs. |
 
 The measured data, the model-ready arrays and the saved predictions are not included. See [DATA.md](DATA.md) for where
 to download each dataset.
@@ -58,6 +59,7 @@ to download each dataset.
 | 1-3 h forecasting check | `fcbase.py`, `fc_tuned.py`, `zsfc.py`, `fusefc.py` |
 | Skill scores, nameplate scale, dataset sensitivity | `skill_ref.py`, `nameplate_rescore.py`, `dataset_sensitivity.py` |
 | Data errata (Yulin dates, SOLETE clock) | `errata.py`, `solete_fix.py`, `solete_fix_stage2.py` |
+| Attribution and sensitivity controls (SI Table D11) | `review_controls.py`, `transfer_mlp.py` (with options of `a1_curve.py`, `tabpfn_curve.py`, `icl_model.py`) |
 | Figures and tables | `paper_figs.py`, `paper_figs2.py`, `fig_cse.py`, `paper_tables_main.py`, `paper_tables_zs.py` |
 
 ## Install
@@ -123,6 +125,27 @@ Variants use the same three steps:
 
 Then intervals (`e2_intervals.py`), the Chronos-2 baseline (`chronos_curve.py --format gapfree`), and the analyses
 listed in the table above. Each script's docstring gives its inputs and outputs.
+
+Attribution and sensitivity controls (`CONTROLS_PLAN.md`, SI Table D11), after the seed-0 LOSO and LODO runs above.
+Run each command for `--protocol loso` and `--protocol lodo` where it takes one:
+
+```bash
+PV_A1_OUT=novel/results/a1_preds python novel/a1_curve.py --protocol loso --save-preds               # (i) baseline means
+python novel/tabpfn_curve.py --folds ALL --protocol loso --methods lgbm_mixc_a,lgbm_mixc_b,lgbm_mixc_c \
+    --save-preds --out novel/results/lgbm_ctrl_loso --icl ''                                       # (ii) LightGBM on TabPFN rows
+python novel/transfer_mlp.py --protocol loso --folds ALL --out novel/results/transfer_mlp          # (iii) transfer MLP
+python novel/tabpfn_curve.py --folds ALL --methods mixc --fleet-causal --save-preds \
+    --out novel/results/tabpfn_causal --icl ''                                                     # (iv) causal fleet
+PV_PHOEBUS_SEED=1 PV_A1_OUT=novel/results/a1_ph1 python novel/a1_curve.py --protocol loso           # (v) PHOEBUS seed 1 (and 2)
+PV_TSCALE=nameplate PV_A1_OUT=novel/results/a1_np python novel/a1_curve.py --protocol lodo          # (v) nameplate scale, LODO
+PV_TSCALE=nameplate python novel/icl_model.py --protocol lodo --folds ALL --ckpt novel/results/a3_lodo --out novel/results/a3_np_lodo
+python novel/review_controls.py                                                                    # all comparisons
+```
+
+The nameplate runs with archived IFS inputs follow the same pattern with `PV_INPUT=ifs PV_TSCALE=nameplate`
+(`a1_curve.py` into `a1_ifs_np`, `icl_model.py --stage preds` from the saved IFS models into `a3_ifs_np`, and
+`tabpfn_curve.py --methods mixc` into `tabpfn_ifs_np`; under LODO, TabPFN into `tabpfn_np_lodo`).
+`review_controls.py` writes `novel/results/review/controls.csv`, which the paper reads.
 
 ### 4. Figures and tables
 

@@ -242,10 +242,13 @@ def run_lodo(a, log):
     for ds in dsets:
         bf = np.load(f'{B}/b_lodo_{ds}.npz'); tests = sorted(k[5:] for k in bf.files if k.startswith('test_'))
         tests = [S for S in tests if S != 'PVOD05']                         # no target month
+        if V.TSCALE: tests = [S for S in tests if S in V.np_sites()]         # nameplate scale: plants with a nameplate only
+        if not tests: continue
         if all(os.path.exists(f'{a.out}/preds_{S}.npz') for S in tests): continue
         sids = sorted(k[4:] for k in bf.files if k.startswith('syn_'))[:a.max_syn or None]
-        syn = [load_syn(i, bf[f'syn_{i}']) for i in sids]
-        pre_f, ft_f = f'{a.out}/pre_{ds}.pt', f'{a.out}/ft_{ds}.pt'
+        cd = a.ckpt or a.out                                                # --ckpt: saved LODO models of another run (review runs)
+        pre_f, ft_f = f'{cd}/pre_{ds}.pt', f'{cd}/ft_{ds}.pt'
+        syn = [] if os.path.exists(pre_f) and os.path.exists(ft_f) else [load_syn(i, bf[f'syn_{i}']) for i in sids]   # only needed to train
         if not os.path.exists(pre_f):
             norm = Norm(syn); log(f'{ds}: pretraining on {len(syn)} synthetic plants')
             model = PVICL(d=a.d).to(device); train(model, {'syn': (syn, 1.0)}, norm, a.steps_pre, a.lr, pre_f, a, device, log)
@@ -259,7 +262,8 @@ def run_lodo(a, log):
         model.load_state_dict(torch.load(ft_f, map_location=device, weights_only=False)['model'])
         for S in tests:
             if os.path.exists(f'{a.out}/preds_{S}.npz'): continue
-            pr = {}; E = evaluate(model, load_real(S, bf[f'test_{S}']), norm, S, device, a.cmax, pr)
+            ky, kp = V.tscale(S, 'lodo'); P_ = load_real(S, bf[f'test_{S}']*kp); P_['y'] = (P_['y']*ky).astype(np.float32)   # PV_TSCALE=nameplate
+            pr = {}; E = evaluate(model, P_, norm, S, device, a.cmax, pr)
             E.to_csv(f'{a.out}/eval_{S}.csv', index=False); np.savez_compressed(f'{a.out}/preds_{S}.npz', **pr)
             g = E[E.method == 'icl'].groupby('L')[['sse', 'n']].sum(); log(f'{ds} {S}: ' + '  '.join(f'L={k}: {v:.2f}' for k, v in (100*np.sqrt(g.sse/g.n)).items()))
 
