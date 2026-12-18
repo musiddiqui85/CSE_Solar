@@ -245,9 +245,9 @@ def fig_decision_guide():
     yA0, yA1, yB0, yB1 = 49, 75, 16, 42                      # energy-total row (top) and hourly-power row (bottom)
     yAm, yBm = (yA0 + yA1) / 2, (yB0 + yB1) / 2
     card(1, 21, yB0, yA1, 'Day 0', 'metadata and weather', 'Zero-shot model',
-         f'PHOEBUS or\ntuned XGBoost\nabout {lo.loc["0", "phoebus"]:.0f}%\n(the two tie)', num_y=yA1 - 23.5)
-    card(28, 58, yA0, yA1, 'After one week', 'only energy totals metered', 'Energy anchor',
-         f'one scalar correction\n{wk.zero_shot:.1f} → {wk.anchored_oob_w:.1f}% (−{100*(1-wk.anchored_oob_w/wk.zero_shot):.0f}%)\nuseful for 2–3 months')
+         f'PHOEBUS or\ntuned XGBoost\nabout {lo.loc["0", "phoebus"]:.0f}%\n(similar accuracy)', num_y=yA1 - 23.5)
+    card(28, 58, yA0, yA1, 'After one week', 'only energy totals measured', 'Energy anchor',
+         f'one scalar correction\n{wk.zero_shot:.1f} → {wk.anchored_oob_w:.1f}% (−{100*(1-wk.anchored_oob_w/wk.zero_shot):.0f}%)\nbenefit fades in 2–3 months')
     card(28, 58, yB0, yB1, '3 days to 1 month', 'hourly power logged', 'Cold-start ensemble',
          f'7 days: {lo.loc["7", "CSE"]:.2f}%, best baseline\n{best7:.2f}% (−{rel7:.0f}%), with 90% intervals')
     card(66, 98, yB0, yB1, '3 months or more', 'hourly power logged', 'Residual LightGBM',
@@ -257,10 +257,10 @@ def fig_decision_guide():
     # the same guide with archived forecasts: one dashed box, three cells
     ax.add_patch(Rectangle((1, 0), 97, 13.5, facecolor=WHITE, edgecolor=BLACK, lw=0.9, ls='--'))
     ax.add_patch(Rectangle((1, 8.3), 97, 5.2, facecolor=LIGHT, edgecolor=BLACK, lw=0.9, ls='--'))
-    ax.text(49.5, 10.9, 'With archived weather forecasts instead of on-site sensors: same order', ha='center', va='center', fontsize=8.5, color=INK)
+    ax.text(49.5, 10.9, 'With archived weather forecasts instead of on-site sensors: same sequence', ha='center', va='center', fontsize=8.5, color=INK)
     cells = ['errors about 5–6 points\nhigher than with sensors',
              f'7 days: CSE {abs(ifs_gain):.2f} points ({abs(100*ifs_rel):.1f}%)\nbelow the best baseline',
-             'CSE still ahead\nbeyond 90 days']
+             'CSE remains best\nbeyond 90 days']
     for k, (c0, c1) in enumerate(((1, 33.3), (33.3, 65.7), (65.7, 98))):
         if k: ax.plot([c0, c0], [0, 8.3], color=BLACK, lw=0.9, ls='--')
         ax.text((c0 + c1) / 2, 4.15, cells[k], ha='center', va='center', fontsize=8, color=INK2, linespacing=1.3)
