@@ -1,0 +1,12 @@
+{
+  "title": "CSE_Solar: code and result tables for cold-start photovoltaic power prediction from days of history",
+  "upload_type": "software",
+  "description": "<p>Code and result tables for the paper <em>A Physics-Structured In-Context Learning Ensemble for Cold-Start Photovoltaic Power Prediction from Days of History</em> (M. U. Siddiqui and H. S. Qureshi, submitted). The archive contains the data-preparation scripts, the pre-specified plant lists and development/confirmation split, the model and evaluation scripts, the run settings, the per-plant result tables, and the figure and table scripts behind every number in the paper and its Supplementary Information. The measured PV data are not included; they are available from their original sources, listed in DATA.md.</p>",
+  "creators": [
+    {"name": "Siddiqui, Muhammad Usama", "affiliation": "Department of Mechanical Engineering, DHA Suffa University"},
+    {"name": "Qureshi, Huzaifa Saleh", "affiliation": "Department of Mechanical Engineering, DHA Suffa University"}
+  ],
+  "license": "MIT",
+  "keywords": ["photovoltaic power forecasting", "cold start", "in-context learning", "ensemble learning", "tabular foundation model", "conformal prediction"],
+  "access_right": "open"
+}
